@@ -1,0 +1,30 @@
+name: Build Windows Installer
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install PySide6 pyinstaller
+
+      - name: Build single-file exe
+        run: |
+          pyinstaller --clean --noconfirm botwindown_onefile.spec
+
+      - name: Upload BotWindown.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: BotWindown-Windows
+          path: dist/BotWindown.exe
